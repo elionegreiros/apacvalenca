@@ -926,6 +926,7 @@ body.dark-mode .page-btn.active{background:var(--primary);color:#fff}
             <div class="field w-3">
               <label>CPF <span class="req">*</span></label>
               <input type="text" id="f05" data-json="cpf_paciente" data-mask="cpf" maxlength="14" required placeholder="000.000.000-00">
+              <div id="cpfAviso" class="hint" style="display:none"></div>
             </div>
             <div class="field w-3">
               <label style="display: flex; justify-content: space-between; align-items: center;">
@@ -939,7 +940,7 @@ body.dark-mode .page-btn.active{background:var(--primary);color:#fff}
               <select id="f08" data-json="raca_cor" required>
                 <option value="">— Selecione —</option>
                 <option value="01">01 · Branca</option><option value="02">02 · Preta</option><option value="03">03 · Parda</option>
-                <option value="04">04 · Amarela</option><option value="05">05 · Indígena</option><option value="99">99 · Sem informação</option>
+                <option value="04">04 · Amarela</option><option value="05">05 · Indígena</option>
               </select>
             </div>
           </div>
@@ -975,7 +976,7 @@ body.dark-mode .page-btn.active{background:var(--primary);color:#fff}
 </div>
 
           <div class="row">
-            <div class="field w-3"><label>Número <span class="req">*</span></label><input type="text" id="fnum" data-json="numero" maxlength="10" required></div>
+            <div class="field w-3"><label>Número <span class="req">*</span></label><input type="text" id="fnum" data-json="numero" maxlength="5" required placeholder="ex.: 152 ou SN"></div>
             <div class="field w-half"><label>Bairro <span class="req">*</span></label><input type="text" id="fbairro" data-json="bairro" class="auto-upper" maxlength="30" required></div>
             <div class="field w-1"><label>DDD</label><input type="text" id="f10a" data-json="telefone1_ddd" data-mask="ddd" maxlength="2" placeholder="00"></div>
             <div class="field w-3"><label>Telefone</label><input type="text" id="f10b" data-json="telefone1_num" data-mask="telefone" maxlength="10"></div>
@@ -1479,6 +1480,54 @@ document.querySelectorAll('[data-mask]').forEach(el=>{
   el.addEventListener('input',e=>e.target.value=mascaras[t](e.target.value));
 });
 
+/* ---------- Conferência de CPF (mesmo cálculo da Receita e do APAC Magnético) ---------- */
+function cpfValido(c){
+  c=String(c||'').replace(/\D/g,'');
+  if(c.length!==11||/^(\d)\1{10}$/.test(c))return false;
+  for(let t=9;t<11;t++){
+    let s=0;for(let i=0;i<t;i++)s+=Number(c[i])*(t+1-i);
+    if(((s*10)%11)%10!==Number(c[t]))return false;
+  }
+  return true;
+}
+function mostrarAvisoCpf(){
+  const el=document.getElementById('f05'),av=document.getElementById('cpfAviso');if(!el||!av)return true;
+  const d=el.value.replace(/\D/g,'');
+  if(d.length<11){av.style.display='none';el.style.borderColor='';return d.length===0;}
+  const ok=cpfValido(d);
+  av.style.display='block';
+  av.style.color=ok?'var(--success, #047857)':'var(--danger)';
+  av.style.fontWeight=ok?'':'700';
+  av.textContent=ok?'✓ CPF válido':'✗ CPF INVÁLIDO — confira os números no documento';
+  el.style.borderColor=ok?'':'var(--danger)';
+  return ok;
+}
+document.getElementById('f05')?.addEventListener('input',mostrarAvisoCpf);
+document.getElementById('f05')?.addEventListener('blur',mostrarAvisoCpf);
+
+// Problemas que o gerador da planilha e o SIA recusariam depois
+function errosDoPaciente(d){
+  const e=[];
+  if(d.cpf_paciente&&!cpfValido(d.cpf_paciente))e.push('CPF do paciente inválido');
+  if(d.data_nascimento){
+    const hoje=new Date(),h=hoje.getFullYear()+String(hoje.getMonth()+1).padStart(2,'0')+String(hoje.getDate()).padStart(2,'0');
+    if(d.data_nascimento>h)e.push('data de nascimento no futuro');
+    else if(Number(d.data_nascimento.slice(0,4))<1900)e.push('data de nascimento inválida');
+  }
+  if(String(d.numero||'').trim().length>5)e.push('número do endereço com mais de 5 caracteres');
+  if(d.raca_cor==='99')e.push('raça 99 não é aceita pelo SIA');
+  return e;
+}
+// Mesmo paciente (CPF) com o mesmo procedimento principal já salvo: o SIA aceita só uma
+function apacRepetida(d,ignorarId){
+  const cpf=String(d.cpf_paciente||'').replace(/\D/g,'').padStart(11,'0');
+  const proc=String(d.proc_1_codigo||'').replace(/\D/g,'').replace(/^0+/,'');
+  if(!cpf.replace(/0/g,'')||!proc)return null;
+  return getHistorico().find(a=>a._id!==ignorarId
+    &&String(a.cpf_paciente||'').replace(/\D/g,'').padStart(11,'0')===cpf
+    &&String(a.proc_1_codigo||'').replace(/\D/g,'').replace(/^0+/,'')===proc)||null;
+}
+
 document.querySelectorAll('.auto-upper').forEach(el => {
   el.addEventListener('input', (e) => {
     let v = e.target.value;
@@ -1669,6 +1718,15 @@ let editandoId=null;
 async function salvarNoHistorico(){
   const faltando=validarFormulario();
   if(faltando.length){mostrarToast(`Preencha: ${faltando.slice(0,3).join(', ')}${faltando.length>3?'...':''}`,true);return}
+
+  // --- DADOS QUE O SIA RECUSARIA ---
+  {
+    const previa=coletarDados();
+    const erros=errosDoPaciente(previa);
+    if(erros.length){mostrarAvisoCpf();mostrarToast('Corrija: '+erros.join(', '),true);return}
+    const rep=apacRepetida(previa,editandoId);
+    if(rep&&!confirm(`Já existe uma APAC para este CPF com o mesmo procedimento:\n\n${rep.nome_paciente||''} — salva em ${formatarDataHora(rep._criado_em)}\n\nO SIA aceita só uma. Salvar outra mesmo assim?`))return;
+  }
 
   // --- TRAVA DE SEGURANÇA PARA EXAMES OBRIGATÓRIOS ---
   const key = document.getElementById('fEspecialidade').value;
