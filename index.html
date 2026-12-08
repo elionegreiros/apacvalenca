@@ -933,10 +933,7 @@ body.dark-mode .page-btn.active{background:var(--primary);color:#fff}
                 Data Nasc. <span class="req">*</span>
                 <span id="idadeVisual" class="idade-badge" style="display: none;"></span>
               </label>
-              <div style="display:flex;gap:6px;align-items:stretch">
-                <input type="date" id="f06" data-json="data_nascimento" required onchange="calcularIdadeResponsavel()" style="flex:1;min-width:0">
-                <button type="button" id="btnColarNasc" title="Colar a data copiada (ex.: 25/03/1980)" style="flex:none;padding:0 10px;border:1px solid var(--border, #cbd5e1);border-radius:6px;background:var(--primary-light, #eef2ff);color:var(--primary, #1d4ed8);font-size:12px;font-weight:600;cursor:pointer">Colar</button>
-              </div>
+              <input type="date" id="f06" data-json="data_nascimento" required onchange="calcularIdadeResponsavel()">
               <div id="nascAviso" class="hint" style="display:none"></div>
             </div>
             <div class="field w-4">
@@ -1536,11 +1533,6 @@ document.addEventListener('paste',e=>{
   const t=(e.clipboardData||window.clipboardData)?.getData('text');if(!t)return;
   e.preventDefault();aplicarDataColada(t);
 },true);
-// Botão "Colar"
-document.getElementById('btnColarNasc')?.addEventListener('click',async()=>{
-  try{const t=await navigator.clipboard.readText();aplicarDataColada(t);}
-  catch(err){const av=document.getElementById('nascAviso');av.style.display='block';av.style.color='var(--danger)';av.textContent='O navegador não liberou a área de transferência. Clique na data e use Ctrl+V.';document.getElementById('f06').focus();}
-});
 
 // Problemas que o gerador da planilha e o SIA recusariam depois
 function errosDoPaciente(d){
