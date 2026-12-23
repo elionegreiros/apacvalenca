@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>APAC — Ambulatório de Valença Centro</title>
+<meta name="theme-color" content="#1d4e89">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
@@ -765,6 +766,239 @@ body.dark-mode .pagination-bar{background:#0f172a;border-color:var(--border)}
 body.dark-mode .pagination-controls select,body.dark-mode .page-btn{background:var(--surface);color:var(--text);border-color:var(--border-strong)}
 body.dark-mode .page-btn:hover:not(:disabled){background:var(--primary-light);color:var(--primary)}
 body.dark-mode .page-btn.active{background:var(--primary);color:#fff}
+
+/* =========================================================
+   MINIMALISTA E PROFISSIONAL
+   Branco, cinza e um único azul. Sem degradês chamativos,
+   sem sombras pesadas: linhas finas e espaço em branco.
+   ========================================================= */
+:root{
+  --bg:#d9dee6; --surface:#ffffff; --surface-alt:#edf0f4;
+  --border:#c7d0db; --border-strong:#aebbcb;
+  --text:#1c2733; --text-muted:#5b6b7c; --text-faint:#8a99aa;
+  --primary:#1d4e89; --primary-hover:#173f6f; --primary-light:#eaf1f8; --primary-border:#bcd2e8;
+  --success:#177245; --success-light:#e6f4ec;
+  --warning:#8a5a00; --warning-light:#fbf3dd; --warning-border:#ecd9a0;
+  --danger:#b4232a; --danger-light:#fdecec; --danger-border:#f0bcbe;
+  --shadow-sm:none; --shadow:none; --shadow-lg:0 16px 44px rgba(28,39,51,.14);
+  --radius-sm:6px; --radius:8px; --radius-lg:12px;
+}
+body.dark-mode{
+  --bg:#0c1117; --surface:#232f3c; --surface-alt:#2b3948;
+  --border:#3a4a5c; --border-strong:#4d6177;
+  --text:#edf2f7; --text-muted:#a7b6c6; --text-faint:#7c8fa3;
+  --primary:#6aa6dd; --primary-hover:#8abbe8; --primary-light:rgba(106,166,221,.14); --primary-border:#33597f;
+  --shadow-lg:0 16px 44px rgba(0,0,0,.5);
+}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--text);font-size:14px;
+}
+::selection{background:var(--primary-light)}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* Topo simples */
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);box-shadow:none}
+.topbar-inner{max-width:1020px;padding:16px 24px}
+.brand{gap:12px}
+.brand-mark{
+  width:38px;height:38px;border-radius:8px;background:var(--primary);color:#fff;
+  font-size:12.5px;letter-spacing:.6px;box-shadow:none;
+}
+body.dark-mode .brand-mark{color:#0d1622}
+.brand-text h1{font-size:15.5px;font-weight:650;letter-spacing:-.1px}
+.brand-text p{font-size:12.5px;color:var(--text-muted)}
+.topbar-status{font-size:12.5px;gap:18px}
+.status-dot{width:7px;height:7px}
+/* Ícones do topo discretos */
+.btn-top-neon{width:34px;height:34px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text-muted);margin-left:4px}
+.btn-top-neon:hover{transform:none;box-shadow:none;background:var(--surface-alt);color:var(--text)}
+.btn-top-danger{color:var(--danger)}
+.btn-top-danger:hover{background:var(--danger-light);color:var(--danger)}
+body.dark-mode .btn-top-neon{background:var(--surface)}
+
+/* Abas como texto com sublinhado */
+.container{max-width:1020px;padding:28px 24px 64px}
+.tabs-wrapper{margin:0 0 22px;border-bottom:1px solid var(--border-strong);padding-bottom:0;align-items:flex-end}
+.tabs{background:transparent;border:none;padding:0;gap:26px;overflow:visible}
+.tab{
+  padding:10px 2px;border-radius:0;font-size:14px;font-weight:550;color:var(--text-muted);
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+}
+.tab:hover{color:var(--text)}
+.tab.active{background:transparent;color:var(--primary);border-bottom-color:var(--primary);box-shadow:none;font-weight:650}
+.tab .badge{background:var(--surface-alt);color:var(--text-muted);border:1px solid var(--border)}
+.tab.active .badge{background:var(--primary-light);color:var(--primary);border-color:var(--primary-border)}
+
+/* Seções: cartões brancos de linha fina */
+.section{background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 1px 4px rgba(28,39,51,.08);margin-bottom:18px}
+.section-head{padding:16px 22px 0;border-bottom:none;background:transparent}
+.section-head h2{font-size:13px;font-weight:650;text-transform:none;letter-spacing:0;color:var(--text);display:flex;align-items:center}
+.section-head .section-num{
+  width:22px;height:22px;border-radius:50%;background:var(--primary-light);color:var(--primary);
+  font-size:11.5px;font-weight:700;margin-right:10px;box-shadow:none;
+}
+.section-body{padding:18px 22px 22px}
+.section-body.tight{padding:14px 22px 20px}
+.section.accent{border-color:var(--primary-border);box-shadow:none}
+.section.accent .section-head{background:transparent;color:var(--text)}
+.unidade-box,.esp-preview{background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:14px 18px}
+body.dark-mode .unidade-box,body.dark-mode .esp-preview{background:var(--surface-alt);border-color:var(--border)}
+.unidade-box .item strong{font-size:14px}
+.esp-preview .item code{color:var(--primary)}
+
+/* Campos */
+.row{gap:16px;margin-bottom:16px}
+.field label{font-size:12.5px;font-weight:550;color:var(--text-muted);margin-bottom:6px}
+.field input,.field select,.field textarea,
+.history-toolbar input,.history-toolbar select{
+  height:40px;border:1px solid var(--border-strong);border-radius:8px;padding:9px 12px;
+  font-size:13.5px;background:var(--surface);color:var(--text);
+}
+.field textarea{height:auto;min-height:80px}
+.field input:focus,.field select:focus,.field textarea:focus,
+.history-toolbar input[type=search]:focus,.history-toolbar select:focus{
+  outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light);
+}
+.field select.big{height:44px;font-size:14px;font-weight:550;background:var(--surface);border-color:var(--border-strong)}
+.field input[readonly],.field select:disabled{background:var(--surface-alt);color:var(--text-muted)}
+.radio-group{gap:20px;height:40px}
+.radio-group input[type=radio]{accent-color:var(--primary)}
+.idade-badge{background:var(--primary-light);color:var(--primary);border-radius:99px;padding:2px 8px}
+.procedimento-secundario{border-bottom:1px solid var(--border)}
+
+/* Botões */
+.btn{height:38px;padding:8px 16px;border-radius:8px;font-size:13.5px;font-weight:550}
+.btn-sm{height:32px;padding:5px 12px;font-size:12.5px}
+.btn-primary{background:var(--primary);color:#fff;border:1px solid var(--primary);box-shadow:none}
+body.dark-mode .btn-primary{color:#0d1622}
+.btn-primary:hover{background:var(--primary-hover);transform:none}
+.btn-secondary,.btn-google{background:var(--surface);color:var(--text);border:1px solid var(--border-strong)}
+.btn-secondary:hover,.btn-google:hover{background:var(--surface-alt);transform:none}
+.btn-danger{background:var(--surface);color:var(--danger);border:1px solid var(--danger-border)}
+.btn-danger:hover{background:var(--danger-light)}
+.btn-ghost{color:var(--text-muted)}
+.btn-ghost:hover{background:var(--surface-alt);color:var(--text)}
+.actions{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:none;
+  padding:14px 16px;bottom:16px;
+}
+/* Ícones de ação sem neon */
+.btn-icon-neon{border:1px solid var(--border);background:var(--surface);color:var(--text-muted)!important;border-radius:8px}
+.btn-icon-neon:hover{transform:none;box-shadow:none;background:var(--surface-alt);color:var(--text)!important}
+body.dark-mode .btn-icon-neon{background:var(--surface)}
+
+/* Histórico */
+.history-stats{
+  display:flex;gap:0;background:transparent;border:none;padding:0;margin-bottom:20px;
+}
+.history-stats .stat{flex:1;padding:2px 20px;border-left:1px solid var(--border)}
+.history-stats .stat:first-child{padding-left:0;border-left:none}
+.history-stats .stat .lbl{font-size:11.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.history-stats .stat .val{font-size:24px;font-weight:650;color:var(--text);line-height:1.25}
+body.dark-mode .history-stats{background:transparent;border:none}
+.history-toolbar{gap:10px}
+.history-actions-bar{background:transparent;border:none;padding:0 0 14px}
+body.dark-mode .history-actions-bar{background:transparent;border:none}
+.history-table-wrapper{border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.history-table th{
+  background:var(--surface);color:var(--text-faint);padding:11px 14px;
+  border-bottom:1px solid var(--border);font-size:11px;letter-spacing:.6px;
+}
+.history-table td{padding:12px 14px;border-bottom:1px solid var(--border);color:var(--text)}
+.history-table tr:hover td{background:var(--surface-alt)}
+body.dark-mode .history-table th{background:var(--surface);color:var(--text-faint)}
+body.dark-mode .history-table td{color:var(--text)}
+body.dark-mode .history-table tr:hover td{background:var(--surface-alt)}
+.badge-esp{border-radius:99px;padding:2px 10px;background:var(--surface-alt);color:var(--text-muted);border:1px solid var(--border)}
+.status{border-radius:99px;padding:3px 10px}
+.pagination-bar{background:transparent;border:none;padding:12px 0 0}
+.page-btn{border-radius:7px;background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.page-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+body.dark-mode .page-btn.active{color:#0d1622}
+body.dark-mode .pagination-bar{background:transparent;border:none}
+
+/* Modal e avisos */
+.modal-overlay{background:rgba(28,39,51,.42);backdrop-filter:none}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg)}
+.modal-header{padding:18px 22px;border-bottom:1px solid var(--border)}
+.modal-header h3{font-size:15px;font-weight:650}
+.modal-body{padding:22px}
+.modal-footer{background:var(--surface);border-top:1px solid var(--border);padding:14px 22px}
+.detail-grid .item{padding:2px 0}
+.detail-grid .lbl{color:var(--text-faint)}
+.detail-grid .val{color:var(--text)}
+.toast{background:var(--text);color:var(--surface);border-radius:9px;box-shadow:var(--shadow-lg);padding:12px 18px}
+.toast::before{background:#3fae72}
+.toast.error{background:var(--danger);color:#fff}
+
+/* Login simples */
+.tela-login{background:var(--bg);padding:24px}
+.login-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:none;
+  max-width:380px;padding:38px 36px 34px;
+}
+.login-logo{width:44px;height:44px;border-radius:9px;background:var(--primary);font-size:13px;margin-bottom:16px}
+body.dark-mode .login-logo{color:#0d1622}
+.login-header h2{font-size:19px;font-weight:650;color:var(--text)}
+.login-header p{font-size:13px;color:var(--text-muted)}
+.login-field label{font-size:12.5px;color:var(--text-muted);font-weight:550}
+.login-field input{
+  height:42px;border:1px solid var(--border-strong);border-radius:8px;padding:10px 12px;
+  background:var(--surface);color:var(--text);
+}
+.login-field input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+.btn-login{height:43px;border-radius:8px;background:var(--primary);font-size:14px;font-weight:600;box-shadow:none}
+body.dark-mode .btn-login{color:#0d1622}
+.btn-login:hover{background:var(--primary-hover);transform:none}
+.login-erro{border-radius:8px;padding:9px}
+body.dark-mode .tela-login{background:var(--bg)}
+body.dark-mode .login-card{background:var(--surface);border-color:var(--border)}
+
+/* Seleção de setor: lista limpa */
+.tela-setor{background:var(--bg);padding:24px}
+.setor-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:none;
+  backdrop-filter:none;max-width:640px;padding:40px 40px 34px;text-align:left;
+}
+.setor-card::before{display:none}
+.setor-header-icon{justify-content:flex-start;gap:0;margin-bottom:14px}
+.setor-header-icon .line{display:none}
+.setor-header-icon svg{width:30px;height:30px;color:var(--primary);stroke-width:2}
+.setor-card h2{font-size:22px;font-weight:650;letter-spacing:-.2px;color:var(--text);margin-bottom:6px}
+.setor-card p{font-size:14px;color:var(--text-muted);margin-bottom:24px;font-weight:400}
+.setor-opcoes{grid-template-columns:1fr;gap:10px}
+.btn-setor{
+  display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:10px;
+  border:1px solid var(--border)!important;background:var(--surface);box-shadow:none!important;
+}
+.btn-setor:hover{transform:none;background:var(--surface-alt);border-color:var(--border-strong)!important;box-shadow:none!important}
+.btn-setor-icon{width:40px;height:40px;border-radius:9px;margin:0;background:var(--primary-light)!important;color:var(--primary)!important}
+.btn-setor-icon svg{width:21px;height:21px;stroke-width:2}
+.btn-setor-text{font-size:15.5px;font-weight:600;color:var(--text)}
+.btn-setor-arrow{width:19px;height:19px;color:var(--text-faint)!important;opacity:1}
+.btn-setor:hover .btn-setor-arrow{transform:translateX(3px)}
+body.dark-mode .tela-setor{background:var(--bg)}
+body.dark-mode .setor-card{background:var(--surface);border-color:var(--border);box-shadow:none}
+body.dark-mode .btn-setor{background:var(--surface)}
+body.dark-mode .btn-setor:hover{background:var(--surface-alt)}
+body.dark-mode .btn-setor-text{color:var(--text)}
+
+@media(max-width:700px){
+  .container{padding:20px 14px 48px}
+  .topbar-inner{padding:13px 14px}
+  .brand-text p{display:none}
+  .tabs{gap:20px}
+  .section-head{padding:14px 16px 0}
+  .section-body{padding:16px}
+  .history-stats .stat{padding:2px 12px}
+  .setor-card{padding:30px 22px 26px}
+  .login-card{padding:32px 24px 28px}
+}
+@media print{
+  body{background:#fff}
+  .section{border:1px solid #bbb;border-radius:0}
+}
 </style>
 </head>
 <body>
@@ -1153,9 +1387,9 @@ body.dark-mode .page-btn.active{background:var(--primary);color:#fff}
         <div class="history-actions-bar">
           <button class="btn btn-secondary btn-sm" onclick="exportarHistoricoExcel()">Exportar Excel</button>
           <button class="btn btn-secondary btn-sm" onclick="exportarHistoricoJSON()">Exportar JSON</button>
-          <button class="btn btn-primary btn-sm" onclick="fazerBackup()" title="Baixar todas as fichas para o PC">📥 Fazer Backup</button>
+          <button class="btn btn-primary btn-sm" onclick="fazerBackup()" title="Baixar todas as fichas para o PC">Fazer backup</button>
           <input type="file" id="inputBackup" accept=".json" style="display:none" onchange="restaurarBackup(event)">
-          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('inputBackup').click()" title="Restaurar fichas a partir de um arquivo">📤 Restaurar Backup</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('inputBackup').click()" title="Restaurar fichas a partir de um arquivo">Restaurar backup</button>
         </div>
         <div class="history-table-wrapper">
           <table class="history-table">
